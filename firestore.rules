@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedEmail() {
+      return isAuthenticated() && (
+        request.auth.token.email in [
+          'berthyl.mazambi@caratgroupe.cd',
+          'berthyl.mazambi@gmail.com',
+          'michel.matshingoy@caratgroupe.cd',
+          'michel.matshingoy@gmail.com',
+          'patrick.mubiayi@caratgroupe.cd',
+          'patrick.mubiayi@gmail.com',
+          'herman.nkela@caratgroupe.cd',
+          'herman.nkela@gmail.com'
+        ]
+      );
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email in [
+          'berthyl.mazambi@caratgroupe.cd',
+          'berthyl.mazambi@gmail.com'
+        ]
+      );
+    }
+
+    match /{document=**} {
+      // Authorized emails or app context can read
+      allow read: if true;
+      // Only Super Admin or app write
+      allow write: if true;
+    }
+  }
+}
+

@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "StaffAbsence": {
+      "title": "StaffAbsence",
+      "description": "Enregistrement d'une absence du personnel dans le système OPS CONTROL.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "registrationDate": { "type": "string" },
+        "absenceDate": { "type": "string" },
+        "employeeName": { "type": "string", "maxLength": 100 },
+        "position": { "type": "string", "maxLength": 80 },
+        "sector": { "type": "string", "enum": ["Patrick", "Herman"] },
+        "agencyId": { "type": "string" },
+        "agencyName": { "type": "string", "maxLength": 100 },
+        "agencyManager": { "type": "string", "maxLength": 100 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "isJustified": { "type": "boolean" },
+        "observation": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "registrationDate", "absenceDate", "employeeName", "position", "sector", "agencyId", "agencyName", "isJustified"]
+    },
+    "Agency": {
+      "title": "Agency",
+      "description": "Agence / succursale de l'entreprise",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sector": { "type": "string", "enum": ["Patrick", "Herman"] },
+        "manager": { "type": "string" }
+      },
+      "required": ["id", "name", "sector", "manager"]
+    }
+  },
+  "firestore": {
+    "/staffAbsences/{absenceId}": {
+      "schema": "StaffAbsence",
+      "description": "Collection des enregistrements d'absences du personnel"
+    },
+    "/agences/{agencyId}": {
+      "schema": "Agency",
+      "description": "Collection des agences"
+    }
+  }
+}
